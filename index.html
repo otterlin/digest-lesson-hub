@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>人體的消化系統與酵素作用｜公開授課入口網 × 線上議課表 × 教師管理後台</title>
+  <style>
+    :root {
+      --bg: #0b1120; --card: rgba(30, 41, 59, 0.92); --border: rgba(148, 163, 184, 0.25);
+      --text: #f8fafc; --muted: #94a3b8; --cyan: #38bdf8; --green: #4ade80;
+      --amber: #facc15; --purple: #c084fc; --teal: #2dd4bf; --red: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at 50% 0%, #172554 0%, #0b1120 65%);
+      color: var(--text); min-height: 100vh; line-height: 1.55; padding-bottom: 48px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 18px 18px 40px; }
+    .hero {
+      background: linear-gradient(135deg, rgba(15,23,42,0.96), rgba(30,58,138,0.88));
+      border: 1px solid rgba(56,189,248,0.45); border-radius: 20px; padding: 22px 26px;
+      display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
+      box-shadow: 0 18px 46px rgba(0,0,0,0.5); margin-bottom: 16px;
+    }
+    .hero-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(56,189,248,0.16); border: 1px solid rgba(56,189,248,0.45); color: #7dd3fc; font-size: 0.78rem; font-weight: 700; margin-bottom: 6px; }
+    .hero h1 { font-size: 1.55rem; color: #fff; margin-bottom: 4px; }
+    .hero p { font-size: 0.88rem; color: #cbd5e1; }
+    .hero-qr {
+      display: flex; align-items: center; gap: 12px; background: rgba(15,23,42,0.8);
+      border: 1px solid rgba(56,189,248,0.4); border-radius: 14px; padding: 10px 14px; cursor: pointer;
+    }
+    .hero-qr img { width: 72px; height: 72px; background: #fff; padding: 4px; border-radius: 8px; }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: #cbd5e1;
+      padding: 9px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .tab-btn.active { background: var(--cyan); color: #082f49; border-color: var(--cyan); }
+    .tab-btn.fb-tab { border-color: rgba(250,204,21,0.55); color: #fde047; }
+    .tab-btn.fb-tab.active { background: var(--amber); color: #1c1002; }
+    .tab-btn.admin-tab { border-color: rgba(45,212,191,0.6); color: #5eead4; background: rgba(13,148,136,0.14); }
+    .tab-btn.admin-tab.active { background: linear-gradient(135deg,#2dd4bf,#0d9488); color: #042f2e; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; margin-bottom: 16px;
+    }
+    .card.cyan { border-top: 4px solid var(--cyan); }
+    .card.green { border-top: 4px solid var(--green); }
+    .card.amber { border-top: 4px solid var(--amber); }
+    .card.purple { border-top: 4px solid var(--purple); }
+    .card.teal { border-top: 4px solid var(--teal); }
+    .card h2 { font-size: 1.15rem; margin-bottom: 8px; color: #fff; }
+    .card h3 { font-size: 1rem; margin-bottom: 6px; color: var(--cyan); }
+    .card p { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 5px; padding: 8px 14px; border-radius: 10px;
+      text-decoration: none; font-size: 0.84rem; font-weight: 700; cursor: pointer; border: none; font-family: inherit;
+    }
+    .btn.primary { background: linear-gradient(135deg,#38bdf8,#2563eb); color: #fff; }
+    .btn.green { background: linear-gradient(135deg,#22c55e,#16a34a); color: #052e16; }
+    .btn.amber { background: linear-gradient(135deg,#facc15,#f59e0b); color: #1c1002; }
+    .btn.outline { background: rgba(255,255,255,0.06); color: #f8fafc; border: 1px solid var(--border); }
+    .btn.danger { background: rgba(239,68,68,0.2); color: #fecaca; border: 1px solid rgba(248,113,113,0.55); }
+    .time-bar { display: flex; height: 38px; border-radius: 10px; overflow: hidden; margin: 12px 0; border: 1px solid var(--border); font-size: 0.78rem; font-weight: 700; }
+    .time-seg { display: flex; align-items: center; justify-content: center; color: #fff; padding: 0 4px; text-align: center; }
+    .dl-item { background: rgba(15,23,42,0.75); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .form-input, .form-textarea { width: 100%; background: rgba(15,23,42,0.92); border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; color: #fff; padding: 9px 12px; font-size: 0.9rem; font-family: inherit; outline: none; }
+    .form-textarea { min-height: 74px; resize: vertical; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 5px; }
+    .star-row { background: rgba(15,23,42,0.68); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .star-btn { background: transparent; border: none; font-size: 1.45rem; cursor: pointer; color: #475569; }
+    .star-btn.lit { color: #facc15; }
+    .dim-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.84rem; }
+    .dim-bar-lbl { width: 175px; font-weight: 700; flex-shrink: 0; }
+    .dim-bar-track { flex: 1; height: 13px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+    .dim-bar-fill { height: 100%; background: linear-gradient(90deg,#facc15,#4ade80); border-radius: 999px; }
+    .fb-card { background: rgba(15,23,42,0.8); border: 1px solid rgba(255,255,255,0.12); border-left: 4px solid var(--amber); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; font-size: 0.86rem; }
+    .status-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: rgba(248,113,113,0.16); border: 1px solid rgba(248,113,113,0.45); color: #fca5a5; }
+    .status-pill.ok { background: rgba(34,197,94,0.18); border-color: rgba(74,222,128,0.6); color: #86efac; }
+    .status-banner { padding: 10px 14px; border-radius: 10px; font-size: 0.84rem; margin-top: 10px; display: none; }
+    .status-banner.show { display: block; }
+    .kpi-card { background: rgba(15,23,42,0.85); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 12px; text-align: center; cursor: pointer; }
+    .kpi-card.selected { border-color: var(--teal); background: rgba(13,148,136,0.2); }
+    .qr-card { background: rgba(15,23,42,0.85); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+    .qr-card img { width: 126px; height: 126px; background: #fff; padding: 5px; border-radius: 10px; }
+    .table-wrap { overflow-x: auto; background: rgba(15,23,42,0.75); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { padding: 7px 8px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.08); white-space: nowrap; }
+    th { background: rgba(30,41,59,0.9); color: #7dd3fc; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(5,10,22,0.9); display: none; align-items: center; justify-content: center; z-index: 80; padding: 20px; }
+    .modal-bg.open { display: flex; }
+    .qr-modal { background: #0f172a; border: 2px solid var(--cyan); border-radius: 20px; padding: 24px 28px; text-align: center; max-width: 440px; width: 100%; }
+    .qr-modal img { width: 250px; height: 250px; background: #fff; padding: 10px; border-radius: 14px; margin: 12px 0; }
+    @media (max-width: 860px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <span class="hero-tag" id="heroTag"></span>
+        <h1 id="heroTitle"></h1>
+        <p id="heroSub"></p>
+      </div>
+      <div class="hero-qr" id="openBigQrBtn" title="點擊放大投影 QR Code">
+        <img id="heroQrImg" src="" alt="本站 QR Code" />
+        <div>
+          <strong style="display:block; font-size:0.88rem; color:var(--cyan);">📱 掃碼進入本站</strong>
+          <span style="font-size:0.74rem; color:var(--muted);">點擊放大投影 QR Code</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">🏠 總覽與線上工具</button>
+      <button class="tab-btn" data-tab="flow">📋 說課與觀課流程</button>
+      <button class="tab-btn" data-tab="downloads">📂 教案／簡報／講義下載</button>
+      <button class="tab-btn fb-tab" data-tab="feedback">📝 線上議課建議表</button>
+      <button class="tab-btn" data-tab="wall">📊 議課回饋總覽牆</button>
+      <button class="tab-btn admin-tab" data-tab="admin">⚙️ 教師管理後台（直連 Sheet）</button>
+    </nav>
+
+    <!-- TAB 1: Overview -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="grid-3">
+        <div class="card green">
+          <h3>🧪 學生互動實驗室 × 排序遊戲 × 填圖測驗</h3>
+          <p>學生在同一頁面完成 5 次實驗數據上傳、4 關科學路徑／流程排序遊戲，以及 8 格圖解填圖測驗，即時彙整全班趨勢圖與各題錯題人數！</p>
+          <div class="btn-row" id="labQuickLinks"></div>
+        </div>
+        <div class="card cyan">
+          <h3>🎯 本節學習目標</h3>
+          <ul id="objList" style="padding-left:18px; font-size:0.86rem; color:#e2e8f0; display:flex; flex-direction:column; gap:6px;"></ul>
+        </div>
+        <div class="card amber">
+          <h3>📝 線上議課建議表 ＆ 教師管理後台</h3>
+          <p>觀課教師掃碼即可即時評星與留建議；授課教師可進入「⚙️ 教師管理後台」直連 Google Sheet、派發自動連線 QR Code 與檢視四張工作表！</p>
+          <div class="btn-row">
+            <button class="btn amber" onclick="switchTab('feedback')">✍️ 填寫議課建議</button>
+            <button class="btn outline" onclick="switchTab('admin')" style="border-color:#2dd4bf; color:#5eead4;">⚙️ 進入管理後台</button>
+          </div>
+        </div>
+      </div>
+      <div class="card purple">
+        <h2>💡 學生常見迷思與課堂破除策略</h2>
+        <div class="grid-3" id="mythGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Flow -->
+    <section class="tab-panel" id="tab-flow">
+      <div class="card cyan">
+        <h2>📋 45 分鐘自主學習四學模式流程</h2>
+        <div class="time-bar" id="timeBar"></div>
+        <div class="grid-2" id="flowCards"></div>
+      </div>
+      <div class="card amber">
+        <h2>💬 課後 30 分鐘議課焦點提綱</h2>
+        <ol id="promptList" style="padding-left:20px; font-size:0.9rem; color:#e2e8f0; display:flex; flex-direction:column; gap:8px;"></ol>
+      </div>
+    </section>
+
+    <!-- TAB 3: Downloads -->
+    <section class="tab-panel" id="tab-downloads">
+      <div class="card cyan">
+        <h2>📂 公開授課完整檔案下載區（說課・觀課・議課・簽到單・教案・學習單・簡報・雲端程式）</h2>
+        <div id="downloadList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Feedback Form -->
+    <section class="tab-panel" id="tab-feedback">
+      <div class="card amber">
+        <h2>📝 公開授課線上議課建議表</h2>
+        <form id="feedbackForm">
+          <div class="grid-2">
+            <div class="form-group"><label>觀課教師姓名（必填）</label><input class="form-input" id="fbTeacherName" required placeholder="例如：王小明 老師" /></div>
+            <div class="form-group"><label>服務學校／任教領域</label><input class="form-input" id="fbSchool" placeholder="例如：自然領域／教務處" /></div>
+          </div>
+          <div id="starDimensions"></div>
+          <div class="form-group"><label>✨ 最值得肯定的課堂亮點</label><textarea class="form-textarea" id="fbHighlight" placeholder="記錄您觀察到學生投入或教學設計精彩處..."></textarea></div>
+          <div class="form-group"><label>🔍 觀察到的學生困難或迷思</label><textarea class="form-textarea" id="fbDifficulty" placeholder="記錄學生卡關或需要鷹架協助處..."></textarea></div>
+          <div class="form-group"><label>💡 議課精進與共備建議</label><textarea class="form-textarea" id="fbSuggestion" placeholder="對本單元或未來推廣之具體建議..."></textarea></div>
+          <div class="btn-row">
+            <button type="submit" class="btn amber" id="submitFbBtn">☁️ 送出線上議課建議</button>
+            <button type="button" class="btn outline" onclick="switchTab('wall')">📊 查看議課回饋牆</button>
+          </div>
+          <div class="status-banner" id="fbStatusBanner"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 5: Feedback Wall -->
+    <section class="tab-panel" id="tab-wall">
+      <div class="card purple">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <h2 style="margin:0;">📊 線上議課回饋總覽牆</h2>
+          <div class="btn-row" style="margin:0;">
+            <button class="btn outline" id="refreshWallBtn" type="button">⟳ 立即同步</button>
+            <button class="btn green" id="exportFbCsvBtn" type="button">📥 匯出 CSV</button>
+          </div>
+        </div>
+        <div id="dimBarsBox" style="background:rgba(15,23,42,0.65); border-radius:12px; padding:12px 14px; margin-bottom:14px;"></div>
+        <div id="feedbackWallList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: Teacher Cloud Admin Panel -->
+    <section class="tab-panel" id="tab-admin">
+      <div class="card teal">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h2 style="margin:0; color:#5eead4;">⚙️ 教師雲端管理後台｜Apps Script 直連 Google Sheet</h2>
+          <span class="status-pill" id="adminStatusPill">🔴 尚未連線 Google Sheet</span>
+        </div>
+        <div style="background:rgba(15,23,42,0.8); border:1px solid rgba(45,212,191,0.35); border-radius:12px; padding:14px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="adminApiInput" class="form-input" style="flex:1; min-width:250px;" placeholder="貼上 Google Apps Script 部署後的 https://script.google.com/macros/s/.../exec 網址" />
+            <button class="btn green" id="adminConnectBtn" type="button">🔌 儲存並測試直連</button>
+            <button class="btn outline" id="adminClearApiBtn" type="button">✕ 斷開</button>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" id="adminOpenSheetBtn" href="#" target="_blank" style="display:none;">📄 直接開啟 Google 試算表</a>
+            <button class="btn outline" id="adminInitBtn" type="button" style="border-color:#2dd4bf; color:#99f6e4;">🛠️ 遠端建立 4 張工作表</button>
+            <button class="btn outline" id="adminSyncBtn" type="button">⟳ 立即同步</button>
+            <button class="btn outline" id="adminAutoBtn" type="button">🔄 自動同步：關</button>
+            <a class="btn outline" href="https://sheets.new" target="_blank">📄 新增空白試算表</a>
+            <button class="btn outline" id="copyCodeGsBtn" type="button" style="border-color:#facc15; color:#fde047;">📋 一鍵複製 Code.gs</button>
+          </div>
+          <div class="status-banner" id="adminStatusBanner"></div>
+        </div>
+      </div>
+
+      <div class="card cyan">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h2 style="margin:0;">📱 課堂免設定連線 QR Code 派發中心</h2>
+          <span id="qrBindBadge" class="status-pill">⚠️ 尚未綁定雲端</span>
+        </div>
+        <div class="grid-4" id="qrDispatchGrid"></div>
+      </div>
+
+      <div class="card purple">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h2 style="margin:0;">📊 Google Sheet 四張工作表即時監控</h2>
+          <span id="adminLastSync" style="font-size:0.8rem; color:var(--muted);">尚未同步</span>
+        </div>
+        <div class="grid-4" id="adminKpis" style="margin-bottom:12px;">
+          <div class="kpi-card selected" data-sh="experiment"><div style="font-size:0.78rem; color:var(--muted);">⚡ 實驗數據紀錄</div><div id="ak-exp" style="font-size:1.4rem; font-weight:900; color:#4ade80;">0 筆</div></div>
+          <div class="kpi-card" data-sh="pathway"><div style="font-size:0.78rem; color:var(--muted);">🧠 路徑排序測驗</div><div id="ak-pw" style="font-size:1.4rem; font-weight:900; color:#f472b6;">0 筆</div></div>
+          <div class="kpi-card" data-sh="labeling"><div style="font-size:0.78rem; color:var(--muted);">🩻 圖解填圖錯題</div><div id="ak-lb" style="font-size:1.4rem; font-weight:900; color:#2dd4bf;">0 筆</div></div>
+          <div class="kpi-card" data-sh="feedback"><div style="font-size:0.78rem; color:var(--muted);">📝 議課建議紀錄</div><div id="ak-fb" style="font-size:1.4rem; font-weight:900; color:#facc15;">0 筆</div></div>
+        </div>
+        <div id="adminSummaryStrip" style="margin-bottom:10px;"></div>
+        <div class="table-wrap" id="adminTableWrap"><p style="text-align:center; color:var(--muted); padding:18px;">貼上 Apps Script 網址並點「🔌 儲存並測試直連」即可讀取 Google Sheet 四張工作表！</p></div>
+        <div class="btn-row" style="justify-content:flex-end; margin-top:12px;">
+          <button class="btn danger" data-clr="experiment" type="button">🧹 清空實驗數據</button>
+          <button class="btn danger" data-clr="pathway" type="button">🧹 清空排序測驗</button>
+          <button class="btn danger" data-clr="labeling" type="button">🧹 清空填圖測驗</button>
+          <button class="btn danger" data-clr="feedback" type="button">🧹 清空議課紀錄</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-bg" id="bigQrModal">
+    <div class="qr-modal">
+      <h2 id="bigQrTitle" style="font-size:1.2rem; color:var(--cyan);"></h2>
+      <p id="bigQrSub" style="font-size:0.84rem; color:var(--muted); margin-top:4px;"></p>
+      <img id="bigQrImg" src="" alt="QR Code" />
+      <div id="bigQrUrl" style="font-size:0.75rem; color:#cbd5e1; word-break:break-all; margin-bottom:12px;"></div>
+      <div class="btn-row" style="justify-content:center;">
+        <button class="btn primary" id="copyBigQrBtn" type="button">🔗 複製連結</button>
+        <button class="btn outline" id="closeBigQrBtn" type="button">✕ 關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const UNIT_CONFIG = {"unit_id": "ch2-3-digestion", "grade": "國中自然科學第一冊（七上）", "chapter": "第 2 章 生物體的營養｜2-3 人體的消化系統", "title": "人體的消化系統與酵素作用", "subtitle": "科技輔助自主學習四學模式公開授課完整套件", "comic_theme": "消化特攻隊：營養分解大冒險", "teacher_placeholder": "____________", "class_placeholder": "七年 ____ 班", "online_urls": {"portal": "https://otterlin.github.io/digest-lesson-hub/", "lab": "https://otterlin.github.io/digest-lab/"}, "learning_objectives": ["能區分「消化道（食物實際經過：口腔→咽→食道→胃→小腸→大腸→肛門）」與「消化腺（分泌消化液：唾腺、胃腺、肝臟、胰臟、腸腺）」的構造與功能。", "能說明澱粉、蛋白質、脂質三大養分在口腔、胃、小腸的分解位置與產物，並釐清「膽汁由肝臟製造、膽囊儲存，不含酵素僅乳化脂質」之必考觀念。", "能透過不同溫度下唾液澱粉酶活性五點數據，理解酵素的專一性、最適溫度（約 37°C）與高溫變性失活特性。"], "misconceptions": [{"myth": "膽汁是由膽囊製造的，而且含有分解脂質的強力酵素？", "truth": "雙重陷阱！膽汁是由【肝臟】製造、【膽囊】只是負責儲存濃縮；而且膽汁【完全不含消化酵素】，只負責將大油滴「乳化」成小油滴以增加接觸面積！"}, {"myth": "食物吃下去會流經肝臟和胰臟被消化？", "truth": "錯！肝臟、膽囊與胰臟都是「消化腺」，食物【絕對不會】進入肝臟或胰臟，而是由導管將膽汁與胰液送入【小腸】進行分解！"}, {"myth": "食物吸收養分最主要的場所是胃或大腸？", "truth": "錯！胃主要初步分解蛋白質；【小腸】內壁布滿指狀「絨毛」大幅增加吸收面積，才是消化與吸收養分（及大部分水分）的最主要場所！大腸只吸收剩餘水分形成糞便。"}], "four_learning_flow": [{"phase": "學生自學", "minutes": 5, "color": "#0284C7", "title": "消化特攻・養分分解定標", "student_action": "閱讀《消化特攻隊》四格彩漫，預測米飯（澱粉）、雞腿（蛋白質）與油脂分別在哪裡開始被分解並寫下假說。", "teacher_action": "以「咀嚼白飯越嚼越甜」生活體驗導入唾液澱粉酶與消化系統探索。"}, {"phase": "組內共學", "minutes": 18, "color": "#16A34A", "title": "五溫度唾液酵素活性曲線探究", "student_action": "分析 0°C、20°C、37°C、55°C、80°C 五個溫度下唾液澱粉酶分解澱粉的活性指數（0～100），登錄互動實驗室並上傳全班看板。", "teacher_action": "巡視引導比較「低溫暫時無活性（可恢復）vs. 高溫蛋白質變性永久破壞（不可逆）」！"}, {"phase": "組間互學", "minutes": 12, "color": "#7C3AED", "title": "消化旅程排序 × 8 格消化器官填圖", "student_action": "挑戰 4 關「消化道順序／澱粉分解／脂質乳化／膽汁陷阱排序遊戲」與「8 格人體消化系統填圖測驗」，依錯題人數看板互教。", "teacher_action": "大螢幕投影全班排序正確率與「各題錯題人數統計」，聚焦「肝臟製膽汁／膽囊儲膽汁」與「小腸絨毛」。"}, {"phase": "教師導學", "minutes": 10, "color": "#D97706", "title": "高錯題收斂・均衡飲食護胃遷移", "student_action": "統整三大養分消化總表，思考細嚼慢嚥、少吃過油宵夜與保護胃黏膜的科學原理，完成學習單自評。", "teacher_action": "針對看板紅字高錯題收斂重點，總結「物理消化（牙齒/蠕動/膽汁乳化）vs. 化學消化（酵素分解）」。"}], "observation_dimensions": [{"title": "維度一：自主定標自學", "desc": "學生能運用咀嚼白飯變甜經驗預測酵素與消化部位並設定學習目標。"}, {"title": "維度二：酵素溫度曲線共學", "desc": "小組合作分析五溫度酵素活性數據上傳看板，正確解讀 37°C 最適峰值。"}, {"title": "維度三：路徑排序與錯題互學", "desc": "能透過排序遊戲與 8 格消化器官填圖錯題看板，主動破解膽汁無酵素與消化腺迷思。"}, {"title": "維度四：飲食健康素養反思", "desc": "能將消化吸收原理遷移至細嚼慢嚥、均衡營養與護胃生活習慣。"}], "discussion_prompts": ["學生在區分「消化道（食物經過）」與「消化腺（肝、胰、唾腺）」時，呈現出哪些具體迷思或釐清證據？", "「8 格人體消化系統填圖錯題人數看板」如何幫助教師即時掌握『肝臟 vs. 膽囊』與『胰臟位置』的學習盲點？", "面對『低溫酵素休眠 vs. 高溫永久破壞』與『膽汁不含酵素』兩大必考題，五溫度曲線與陷阱排序的鷹架成效如何？", "若在課堂實際操作「唾液澱粉酶＋本氏液隔水加熱」實驗，如何與數位看板搭配使時間掌控更從容？"], "experiment": {"name": "五種溫度下唾液澱粉酶活性評分（0～100）", "unit_label": "活性分", "instruction": "請依小組實驗組別輸入 5 個溫度點（①0°C冰浴、②20°C室溫、③37°C人體體溫、④55°C溫熱、⑤80°C高溫）之唾液澱粉酶分解活性（0~100分），觀察「鐘形曲線」峰值與高溫歸零現象！", "sample_values": [12, 58, 98, 42, 0], "trend_hint": "37°C（第3次）達最高峰，80°C（第5次）因高溫變性永久失活歸零！"}, "ordering_stages": [{"id": "Q1", "shortName": "Q1 消化道全旅程", "title": "關卡 1 / 4｜🍔 消化道食物實際經過順序（7 步）", "desc": "一口便當從吃進嘴裡到排出殘渣，會「實際經過」哪 7 個消化道器官？（注意：不會經過肝臟與胰臟！）", "trapNote": "", "answer": ["mouth", "pharynx", "esoph", "stomach", "small_i", "large_i", "anus"], "cards": [{"id": "mouth", "label": "👄 口腔", "sub": "牙齒咀嚼＋唾液分解澱粉"}, {"id": "pharynx", "label": "🗣️ 咽", "sub": "吞嚥必經之十字路口"}, {"id": "esoph", "label": "⬇️ 食道", "sub": "蠕動推送食物（無消化液）"}, {"id": "stomach", "label": "🫃 胃", "sub": "強酸殺菌＋初步分解蛋白質"}, {"id": "small_i", "label": "🌀 小腸", "sub": "消化＆絨毛吸收最主要場所"}, {"id": "large_i", "label": "💧 大腸", "sub": "吸收剩餘水分形成糞便"}, {"id": "anus", "label": "🚪 肛門", "sub": "排出無法消化之食物殘渣"}], "explain": "消化道順序：口腔 → 咽 → 食道 → 胃 → 小腸 → 大腸 → 肛門（食物完全不經過肝、膽、胰！）。"}, {"id": "Q2", "shortName": "Q2 澱粉消化路徑", "title": "關卡 2 / 4｜🍚 白飯（澱粉）變身葡萄糖被吸收全路徑（6 步）", "desc": "一碗白飯如何從大分子澱粉一步步拆成小分子葡萄糖進入血液？請排出 6 步流程！", "trapNote": "", "answer": ["chew", "saliva", "pass_st", "pan_int", "glucose", "villi_in"], "cards": [{"id": "chew", "label": "🦷 牙齒咀嚼磨碎", "sub": "增加物理接觸面積"}, {"id": "saliva", "label": "💧 唾液澱粉酶初分解", "sub": "口腔將澱粉初分解（越嚼越甜）"}, {"id": "pass_st", "label": "⬇️ 經食道與胃送達小腸", "sub": "胃酸環境澱粉暫停分解"}, {"id": "pan_int", "label": "🧪 小腸胰液＋腸液接力", "sub": "在弱鹼環境徹底分解"}, {"id": "glucose", "label": "🍬 分解為小分子葡萄糖", "sub": "成為細胞可吸收大小"}, {"id": "villi_in", "label": "🩸 經小腸絨毛進入血液", "sub": "由循環系統送往全身"}], "explain": "澱粉最早在「口腔」被唾液初步分解，最後在「小腸」經胰液與腸液完全分解成【葡萄糖】，由小腸絨毛吸收進入血液！"}, {"id": "Q3", "shortName": "Q3 脂質乳化分解", "title": "關卡 3 / 4｜🍗 炸雞油脂（脂質）乳化與分解路徑（6 步）", "desc": "脂質只在「小腸」才能分解！請排出肝臟、膽囊與胰臟如何聯手搞定油脂的 6 步路徑！", "trapNote": "💡 提醒：先「肝臟製造」→「膽囊儲存」→ 送入小腸乳化 → 再由胰液酵素分解！", "answer": ["liver_mk", "gall_st", "emulsify", "pan_lip", "fatty_ac", "villi_ab"], "cards": [{"id": "liver_mk", "label": "🟤 肝臟製造膽汁", "sub": "膽汁不含任何消化酵素！"}, {"id": "gall_st", "label": "🟢 膽囊儲存濃縮膽汁", "sub": "進食油脂時收縮送往小腸"}, {"id": "emulsify", "label": "🫧 膽汁將大油滴乳化", "sub": "變成細小油滴（物理變化）"}, {"id": "pan_lip", "label": "🧪 胰液脂質酵素分解", "sub": "化學分解小油滴"}, {"id": "fatty_ac", "label": "💧 產生脂肪酸與甘油", "sub": "變成可吸收的小分子"}, {"id": "villi_ab", "label": "🌀 小腸絨毛吸收運走", "sub": "完成脂質消化與吸收"}], "explain": "必考黃金流程：肝臟製膽汁 → 膽囊儲存 → 送入小腸將油脂乳化成小油滴（物理作用）→ 胰液酵素分解為脂肪酸與甘油！"}, {"id": "Q4", "shortName": "Q4 膽汁與消化腺陷阱", "title": "關卡 4 / 4｜⚠️ 陷阱比較題：小腸消化吸收黃金組合（5 步＋1 錯誤干擾卡）", "desc": "小腸是人體消化吸收的總冠軍！請選出小腸內正確運作的 5 個要素，避開 1 張會考常錯的假敘述干擾卡！", "trapNote": "⚠️ 陷阱注意：牌庫中有 1 張關於「膽汁酵素」的敘述是錯的，請勿放入！", "answer": ["alkaline", "bile_em", "pan_all", "int_fin", "villi_area"], "cards": [{"id": "alkaline", "label": "⚖️ 小腸呈弱鹼性環境", "sub": "最適合胰液與腸液酵素"}, {"id": "bile_em", "label": "🫧 膽汁物理乳化脂質", "sub": "無酵素但大幅增接觸面積"}, {"id": "pan_all", "label": "🧪 胰液分解三大養分", "sub": "含澱粉/蛋白/脂質酵素"}, {"id": "int_fin", "label": "✨ 腸液完成最終拆解", "sub": "產出葡萄糖與胺基酸"}, {"id": "villi_area", "label": "🖐️ 指狀絨毛擴大吸收面", "sub": "內部布滿微血管高效吸收"}, {"id": "trap_bile_enz", "label": "🚫 膽汁含強力脂質酵素", "sub": "錯誤敘述（干擾卡？）"}], "explain": "🔥 會考第一大陷阱：膽汁【完全不含消化酵素】，它只是像洗碗精一樣把大油滴乳化成小油滴（物理消化）！"}], "labeling_quiz": {"title": "人體消化道與消化腺（8 大核心器官）解剖填圖測驗", "left_panel_title": "上消化道與主要消化腺（①～④）", "right_panel_title": "下消化道與吸收主角（⑤～⑧）", "class7_prompt": "內壁布滿指狀絨毛、負責消化吸收的主角 ⑦ ➔", "class8_prompt": "吸收剩餘水分、將食物殘渣形成糞便的 ⑧ ➔", "items": [{"idx": 0, "num": "①", "id": "mouth_sal", "label": "口腔與唾腺", "short": "①口腔唾腺", "hint": "咀嚼＋初步分解澱粉", "group": "上消化道/腺"}, {"idx": 1, "num": "②", "id": "esophagus", "label": "食道", "short": "②食道", "hint": "蠕動推送・無消化液", "group": "消化道"}, {"idx": 2, "num": "③", "id": "stomach", "label": "胃", "short": "③胃", "hint": "胃酸殺菌・初分解蛋白質", "group": "消化道/腺"}, {"idx": 3, "num": "④", "id": "liver", "label": "肝臟", "short": "④肝臟", "hint": "製造膽汁（無酵素）", "group": "消化腺"}, {"idx": 4, "num": "⑤", "id": "gallbladder", "label": "膽囊", "short": "⑤膽囊", "hint": "儲存濃縮膽汁送小腸", "group": "附屬器官"}, {"idx": 5, "num": "⑥", "id": "pancreas", "label": "胰臟", "short": "⑥胰臟", "hint": "分泌胰液分解三大養分", "group": "消化腺"}, {"idx": 6, "num": "⑦", "id": "small_int", "label": "小腸（含絨毛）", "short": "⑦小腸絨毛", "hint": "消化＋吸收最主要場所", "group": "吸收主角"}, {"idx": 7, "num": "⑧", "id": "large_int", "label": "大腸", "short": "⑧大腸", "hint": "吸收剩餘水分成糞便", "group": "下消化道"}]}, "worksheet_missions": [{"badge": "MISSION 01｜自學定標", "title": "三大養分起跑線預測", "comic_dialogue": "「米飯、雞腿和油脂進入身體後，各自在哪一個車站第一次被酵素剪開？」", "prompt": "連連看／填空：澱粉最先在【 ______ 】、蛋白質最先在【 ______ 】、脂質只能在【 ______ 】開始分解。", "lines": 2, "answer_key": "口腔、胃、小腸。"}, {"badge": "MISSION 02｜共學實測", "title": "五溫度唾液酵素曲線解密", "comic_dialogue": "「酵素其實是怕熱的蛋白質！如果把唾液加熱到 80°C 再放回 37°C，它還能復活嗎？」", "prompt": "登錄 5 溫度活性數據並回答：0°C 冰水回復 37°C 後活性【 可 / 不可 】恢復；80°C 煮沸後冷卻回 37°C 活性【 可 / 不可 】恢復。", "lines": 2, "answer_key": "可恢復（低溫僅暫時抑制）；不可恢復（高溫破壞蛋白質結構，永久變性）。"}, {"badge": "MISSION 03｜互學破迷思", "title": "消化道 vs. 消化腺偵探", "comic_dialogue": "「食物會經過肝臟和胰臟嗎？膽汁裡到底有沒有酵素？快拆穿課本三大陷阱！」", "prompt": "1. 膽汁由【 ______ 】製造、【 ______ 】儲存，【 有 / 沒有 】酵素。\n2. 小腸內壁有許多指狀【 ______ 】，目的是大幅增加吸收表面積。", "lines": 2, "answer_key": "1. 肝臟、膽囊、沒有。　2. 絨毛。"}, {"badge": "MISSION 04｜素養遷移", "title": "護胃與細嚼慢嚥行動", "comic_dialogue": "「狼吞虎嚥又愛喝冰飲吃宵夜，胃和小腸會向你抗議喔！」", "prompt": "請從「物理消化接觸面積」與「酵素最適溫度」解釋為何細嚼慢嚥有益消化，並寫下護胃宣言：", "lines": 2, "answer_key": "細嚼慢嚥能將食物磨碎增加與酵素接觸的表面積，減輕胃腸負擔。"}], "slides": [{"title": "2-3 人體的消化系統與酵素作用", "subtitle": "國中自然第一冊｜科技輔助自主學習四學模式", "bullets": ["單元核心：酵素特性 × 消化道 vs. 消化腺 × 三大養分分解吸收", "四學流程：學生自學 → 組內共學 → 組間互學 → 教師導學", "數位工具：五溫度酵素實驗室、4 關消化排序、8 格器官填圖錯題看板"], "callout": "🍔 消化特攻隊出動！便當如何變身全身細胞可用的能量？"}, {"title": "今日學習目標與自學定標", "subtitle": "先預測養分分解起點，再以溫度曲線與填圖檢核觀念", "bullets": ["說出酵素（酶）的專一性、受溫度與酸鹼度影響之特性", "清楚區分消化道（食物經過）與消化腺（分泌消化液）", "掌握澱粉、蛋白質、脂質分解位置與小腸絨毛吸收功能"], "callout": "📝 請在學習單 MISSION 01 填寫三大養分的消化起跑站！"}, {"title": "酵素（酶）的四大黃金特性", "subtitle": "專一高效的蛋白質生物催化劑", "bullets": ["成分為【蛋白質】：可重複使用，加速體內化學反應", "具【專一性】：一種酵素只作用於特定受質（澱粉酶不分解蛋白質）", "受【溫度】影響：人體酵素最適約 37°C；低溫暫失活性（可恢復），高溫變性永久破壞！", "受【酸鹼度 pH】影響：胃液酵素喜強酸；唾液中性；腸液與胰液喜弱鹼"], "callout": "⚠️ 必考重點：高溫煮沸酵素再降回 37°C，依然「零活性」（結構已不可逆破壞）！"}, {"title": "消化道 vs. 消化腺總覽", "subtitle": "千萬別讓食物跑進肝臟和胰臟！", "bullets": ["消化道（食物實際經過 7 站）：口腔 → 咽 → 食道 → 胃 → 小腸 → 大腸 → 肛門", "消化腺（分泌液體送入消化道）：唾腺、胃腺、肝臟（膽汁）、胰臟（胰液）、腸腺（腸液）", "食道與大腸【不分泌】消化酵素！"], "callout": "💡 記住：食物永遠只在管子（消化道）裡走，肝臟與胰臟是在旁邊派液體支援的工廠！"}, {"title": "三大養分消化分解全地圖", "subtitle": "口腔初拆澱粉 → 胃初拆蛋白 → 小腸全數搞定！", "bullets": ["澱粉：口腔（唾液）初分解 → 小腸（胰液＋腸液）➔ 【葡萄糖】", "蛋白質：胃（胃液強酸）初分解 → 小腸（胰液＋腸液）➔ 【胺基酸】", "脂質：僅在小腸！先由【膽汁乳化】（無酵素！）→ 再由【胰液】➔ 【脂肪酸＋甘油】"], "callout": "🔥 會考大魔王：膽汁由「肝臟」製造、「膽囊」儲存，完全不含酵素！"}, {"title": "小腸絨毛與大腸分工", "subtitle": "把吸收面積放大百倍的指狀地毯", "bullets": ["小腸是「消化」與「吸收」最主要的場所（吸收小分子養分及大部分水分）", "小腸內壁褶皺上有無數指狀【絨毛】，內部布滿微血管大幅增加吸收面積", "大腸負責吸收剩餘水分、礦物質與維生素，將食物殘渣形成糞便由肛門排出"], "callout": "💧 提示：礦物質、維生素與水本身已是小分子，不需消化即可直接吸收！"}, {"title": "組內共學：五溫度唾液澱粉酶活性曲線", "subtitle": "用數據繪出酵素的 37°C 鐘形黃金曲線", "bullets": ["輸入 0°C、20°C、37°C、55°C、80°C 五點活性評分至互動實驗室", "上傳全班看板比較「低溫 0°C vs. 高溫 80°C」兩端差異", "討論：為何發燒到 40°C 以上人會極度不舒服？（體內酵素活性受影響！）"], "callout": "🌡️ 科學證據：維持體溫 37°C 恆定就是為了保護全身酵素的最佳效率！"}, {"title": "組間互學一：4 關消化旅程路徑排序", "subtitle": "逐格檢核，徹底搞懂食物與消化液路線！", "bullets": ["Q1 消化道 7 站｜Q2 澱粉變葡萄糖 6 步", "Q3 炸雞油脂乳化分解 6 步｜Q4 膽汁酵素陷阱題（避開假敘述！）", "大螢幕即時呈現全班答對率與迷思統計"], "callout": "🎮 切換「🧠 科學路徑排序遊戲」，挑戰 4 關滿分！"}, {"title": "組間互學二：8 格人體消化系統解剖填圖", "subtitle": "即時統計各題錯題人數，分清肝、膽、胰、胃！", "bullets": ["對照人體消化系統解剖圖標示 ①～⑧ 核心器官", "送出批改後看板立即依錯題人數高→低排序警報", "針對高錯題由答對組別上台指認肝臟（右上腹）與胃（左上腹）位置！"], "callout": "🩻 切換「🩻 8 格圖解填圖測驗」，挑戰全班零錯題！"}, {"title": "物理消化 vs. 化學消化", "subtitle": "「磨碎分散」與「酵素剪斷分子」的完美合作", "bullets": ["物理消化（改變大小不變成分）：牙齒咀嚼、胃腸蠕動、膽汁乳化脂質", "化學消化（酵素改變分子構造）：澱粉→葡萄糖、蛋白質→胺基酸、脂質→脂肪酸＋甘油", "物理消化把食物變小塊，能大幅增加化學消化的酵素接觸面積！"], "callout": "🦷 所以媽媽常說「細嚼慢嚥」真的很有科學根據！"}, {"title": "生活素養遷移：護胃飲食與均衡營養", "subtitle": "善待你的消化工廠，遠離胃潰瘍與膽結石", "bullets": ["定時定量不暴飲暴食，避免胃酸過度刺激胃壁黏膜", "少油炸與高糖食物，減輕肝臟、膽囊與胰臟長期過勞負擔", "多攝取蔬果膳食纖維（雖不被消化，但能促進大腸蠕動防便祕！）"], "callout": "🥗 素養金句：膳食纖維是幫大腸做運動的最佳清道夫！"}, {"title": "課堂總結與課後線上議課", "subtitle": "自主學習四學檢核與反思", "bullets": ["今日完成：五溫度酵素登錄、4 關消化排序、8 格消化系統填圖", "請完成《消化特攻隊》學習單 MISSION 04 自評", "感謝觀課師長指導，敬請掃碼填寫線上議課建議表！"], "callout": "🌟 消化特攻隊任務大成功！"}]};
+    const DOWNLOAD_ITEMS = [{"title": "📢 公開授課說課講稿與備課重點 (.docx)", "desc": "5 分鐘說課稿、迷思概念與觀課聚焦指標", "file": "01_公開授課說課講稿與備課重點.docx"}, {"title": "📘 自主學習一節課完整教案 (.docx)", "desc": "45 分鐘四學模式教學活動與評量設計", "file": "02_人體的消化系統與酵素作用_自主學習一節課教案.docx"}, {"title": "📋 公開觀課流程與重點報告 (.docx)", "desc": "內嵌高解析四學流程圖、觀課檢核表與 QR Code", "file": "01_人體的消化系統與酵素作用_公開觀課流程與重點報告.docx"}, {"title": "💬 課後議課引導提綱與共備紀錄表 (.docx)", "desc": "30 分鐘議課流程與焦點提問共備紀錄", "file": "02_課後議課引導提綱與共備紀錄表.docx"}, {"title": "✍️ 公開授課觀課簽到單 (.docx)", "desc": "精準 1 頁 A4、16 列手寫簽名欄＋雙 QR Code", "file": "03_公開授課觀課簽到單.docx"}, {"title": "📊 圖解教學簡報 (.pptx)", "desc": "12 頁深色科技風課堂教學簡報", "file": "01_人體的消化系統與酵素作用_圖解教學簡報.pptx"}, {"title": "🦸 漫畫任務自主學習單 — 學生版 (.docx)", "desc": "《消化特攻隊：營養分解大冒險》四關自主學習任務單", "file": "01_人體的消化系統與酵素作用_漫畫任務自主學習單.docx"}, {"title": "✅ 漫畫任務自主學習單 — 教師參考答案版 (.docx)", "desc": "含完整詳解與評分診斷重點", "file": "02_人體的消化系統與酵素作用_漫畫任務自主學習單_教師參考答案版.docx"}, {"title": "☁️ Google Apps Script 整合後端 (Code.gs)", "desc": "直連 Google Sheet 四張工作表與教師管理後台", "file": "Code.gs"}];
+    const STORAGE_API = 'srl_gas_api_url_' + (UNIT_CONFIG.unit_id || 'default');
+    const STORAGE_FB = 'srl_local_fb_' + (UNIT_CONFIG.unit_id || 'default');
+
+    let gasApiUrl = '';
+    let selectedScores = [5, 5, 5, 5];
+    let feedbacks = [];
+    let adminActiveSheet = 'experiment';
+    let adminAutoTimer = null;
+    let adminData = { experiment:{records:[]}, pathway:{qRates:[0,0,0,0],records:[]}, labeling:{wrongCounts:[0,0,0,0,0,0,0,0],records:[]}, feedback:{dimMeans:[0,0,0,0],feedbacks:[]} };
+    let currentBigUrl = '';
+
+    const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+    // Populate static unit info from UNIT_CONFIG
+    document.getElementById('heroTag').textContent = `${UNIT_CONFIG.grade} • ${UNIT_CONFIG.chapter}`;
+    document.getElementById('heroTitle').textContent = `⚡ ${UNIT_CONFIG.title}｜公開授課入口網`;
+    document.getElementById('heroSub').textContent = `${UNIT_CONFIG.subtitle}｜漫畫主題《${UNIT_CONFIG.comic_theme}》`;
+    document.getElementById('objList').innerHTML = (UNIT_CONFIG.learning_objectives || []).map(o => `<li>${esc(o)}</li>`).join('');
+    document.getElementById('mythGrid').innerHTML = (UNIT_CONFIG.misconceptions || []).map(m =>
+      `<div style="background:rgba(15,23,42,0.7); border-radius:12px; padding:12px;"><strong style="color:#fda4af; display:block; margin-bottom:5px;">❓ ${esc(m.myth)}</strong><p style="font-size:0.84rem; margin:0;">✅ ${esc(m.truth)}</p></div>`
+    ).join('');
+
+    const totalMin = (UNIT_CONFIG.four_learning_flow || []).reduce((a, b) => a + Number(b.minutes || 10), 0) || 45;
+    document.getElementById('timeBar').innerHTML = (UNIT_CONFIG.four_learning_flow || []).map(f =>
+      `<div class="time-seg" style="width:${(f.minutes/totalMin)*100}%; background:${f.color || '#0284c7'};">${esc(f.phase)} ${f.minutes}分</div>`
+    ).join('');
+    document.getElementById('flowCards').innerHTML = (UNIT_CONFIG.four_learning_flow || []).map(f =>
+      `<div style="background:rgba(15,23,42,0.72); border-left:4px solid ${f.color}; border-radius:12px; padding:12px 14px;">
+        <strong style="color:#fff;">${esc(f.phase)}（${f.minutes} 分鐘）｜${esc(f.title)}</strong>
+        <p style="font-size:0.84rem; margin:6px 0 4px;">👩‍🎓 學生：${esc(f.student_action)}</p>
+        <p style="font-size:0.84rem; margin:0; color:#93c5fd;">👨‍🏫 教師：${esc(f.teacher_action)}</p>
+      </div>`
+    ).join('');
+    document.getElementById('promptList').innerHTML = (UNIT_CONFIG.discussion_prompts || []).map(p => `<li>${esc(p)}</li>`).join('');
+    document.getElementById('downloadList').innerHTML = DOWNLOAD_ITEMS.map(d =>
+      `<div class="dl-item"><div><strong>${esc(d.title)}</strong><div style="font-size:0.78rem; color:var(--muted);">${esc(d.desc)}</div></div><a class="btn primary" href="downloads/${encodeURIComponent(d.file)}" download>⬇️ 下載</a></div>`
+    ).join('');
+
+    // Build 4 Star Pickers
+    const dims = UNIT_CONFIG.observation_dimensions || [];
+    const starBox = document.getElementById('starDimensions');
+    dims.slice(0, 4).forEach((d, idx) => {
+      const row = document.createElement('div');
+      row.className = 'star-row';
+      row.innerHTML = `<div><strong>${esc(d.title)}</strong><div style="font-size:0.78rem; color:var(--muted);">${esc(d.desc)}</div></div><div id="stars-${idx}"></div>`;
+      starBox.appendChild(row);
+      const renderStars = () => {
+        const el = document.getElementById(`stars-${idx}`);
+        el.innerHTML = '';
+        for (let s = 1; s <= 5; s++) {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'star-btn' + (s <= selectedScores[idx] ? ' lit' : ''); b.textContent = '★';
+          b.addEventListener('click', () => { selectedScores[idx] = s; renderStars(); });
+          el.appendChild(b);
+        }
+      };
+      renderStars();
+    });
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
+      if (name === 'wall') loadFeedbackWall();
+      if (name === 'admin') { renderQrDispatch(); if (gasApiUrl) syncAdmin(false); }
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    function getPortalUrl(hash = '') {
+      const base = window.location.protocol === 'file:' ? (UNIT_CONFIG.online_urls.portal || window.location.href.split('#')[0]) : (window.location.origin + window.location.pathname);
+      return base + (gasApiUrl ? `?api=${encodeURIComponent(gasApiUrl)}` : '') + hash;
+    }
+    function getLabUrl(mode = '') {
+      const isFile = window.location.protocol === 'file:';
+      const base = isFile ? '../interactive-lab/index.html' : (UNIT_CONFIG.online_urls.lab || '../interactive-lab/index.html');
+      const p = new URLSearchParams();
+      if (mode) p.set('mode', mode);
+      if (gasApiUrl) p.set('api', gasApiUrl);
+      const qs = p.toString();
+      return qs ? `${base}?${qs}` : base;
+    }
+
+    function openBigQr(title, sub, url) {
+      currentBigUrl = url;
+      document.getElementById('bigQrTitle').textContent = title;
+      document.getElementById('bigQrSub').textContent = sub;
+      document.getElementById('bigQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(url)}`;
+      document.getElementById('bigQrUrl').textContent = url;
+      document.getElementById('bigQrModal').classList.add('open');
+    }
+    document.getElementById('openBigQrBtn').addEventListener('click', () => openBigQr(`📱 ${UNIT_CONFIG.title}｜公開授課入口網`, '掃碼下載教案講義或填寫線上議課建議', getPortalUrl('')));
+    document.getElementById('closeBigQrBtn').addEventListener('click', () => document.getElementById('bigQrModal').classList.remove('open'));
+    document.getElementById('copyBigQrBtn').addEventListener('click', () => navigator.clipboard.writeText(currentBigUrl).then(() => alert('✅ 已複製網址！')));
+
+    function renderQrDispatch() {
+      const portalUrl = getPortalUrl('');
+      document.getElementById('heroQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(portalUrl)}`;
+      document.getElementById('labQuickLinks').innerHTML = `
+        <a class="btn green" href="${getLabUrl('')}" target="_blank">🚀 開啟互動實驗室</a>
+        <a class="btn outline" href="${getLabUrl('order')}" target="_blank" style="border-color:#f472b6; color:#fbcfe8;">🧠 路徑排序遊戲</a>
+        <a class="btn outline" href="${getLabUrl('label')}" target="_blank" style="border-color:#2dd4bf; color:#99f6e4;">🩻 圖解填圖測驗</a>`;
+
+      const badge = document.getElementById('qrBindBadge');
+      badge.className = 'status-pill' + (gasApiUrl ? ' ok' : '');
+      badge.textContent = gasApiUrl ? '✅ 已自動綁定 Google Sheet（掃碼免設定）' : '⚠️ 尚未綁定雲端（掃碼為離線模式）';
+
+      const cards = [
+        { t: '🧪 學生綜合互動實驗室', u: getLabUrl('') },
+        { t: '🧠 科學流程排序遊戲', u: getLabUrl('order') },
+        { t: '🩻 8 格圖解填圖測驗', u: getLabUrl('label') },
+        { t: '📝 線上議課建議表', u: getPortalUrl('#feedback') }
+      ];
+      document.getElementById('qrDispatchGrid').innerHTML = cards.map((c, i) => `
+        <div class="qr-card">
+          <strong>${c.t}</strong>
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(c.u)}" alt="${c.t}" />
+          <div class="btn-row" style="justify-content:center;">
+            <button class="btn primary" data-proj="${i}" type="button" style="padding:5px 10px; font-size:0.76rem;">📱 放大</button>
+            <a class="btn outline" href="${c.u}" target="_blank" style="padding:5px 10px; font-size:0.76rem;">🚀 開啟</a>
+          </div>
+        </div>`).join('');
+      document.querySelectorAll('[data-proj]').forEach(b => {
+        const c = cards[Number(b.dataset.proj)];
+        b.addEventListener('click', () => openBigQr(c.t, gasApiUrl ? '✅ 已自動綁定 Google Sheet！掃碼即可作答上傳' : '掃碼開啟網頁', c.u));
+      });
+    }
+
+    function showBanner(elId, msg, ok) {
+      const el = document.getElementById(elId);
+      el.textContent = msg;
+      el.style.background = ok ? 'rgba(34,197,94,0.16)' : 'rgba(248,113,113,0.18)';
+      el.style.border = ok ? '1px solid #4ade80' : '1px solid #f87171';
+      el.style.color = ok ? '#bbf7d0' : '#fecaca';
+      el.classList.add('show');
+    }
+
+    // Feedback submission & wall
+    document.getElementById('feedbackForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const teacherName = document.getElementById('fbTeacherName').value.trim();
+      if (!teacherName) return;
+      const payload = {
+        type: 'feedback', timestamp: new Date().toLocaleString('zh-TW', { hour12: false }),
+        teacherName, school: document.getElementById('fbSchool').value.trim(),
+        d1: selectedScores[0], d2: selectedScores[1], d3: selectedScores[2], d4: selectedScores[3],
+        scores: [...selectedScores],
+        highlight: document.getElementById('fbHighlight').value.trim(),
+        difficulty: document.getElementById('fbDifficulty').value.trim(),
+        suggestion: document.getElementById('fbSuggestion').value.trim()
+      };
+      feedbacks.unshift(payload);
+      localStorage.setItem(STORAGE_FB, JSON.stringify(feedbacks));
+      if (gasApiUrl) {
+        try {
+          const r = await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
+          const d = await r.json();
+          if (!d.ok) throw new Error(d.error || '失敗');
+          showBanner('fbStatusBanner', `🎉 感謝 ${teacherName}！議課建議已寫入 Google Sheet 與回饋牆！`, true);
+        } catch (err) {
+          showBanner('fbStatusBanner', `⚠️ 已暫存於本機回饋牆，雲端寫入異常：${err.message}`, false);
+        }
+      } else {
+        showBanner('fbStatusBanner', `✅ 感謝 ${teacherName}！已記錄至本機議課回饋牆。`, true);
+      }
+    });
+
+    async function loadFeedbackWall() {
+      if (gasApiUrl) {
+        try {
+          const sep = gasApiUrl.includes('?') ? '&' : '?';
+          const r = await fetch(`${gasApiUrl}${sep}type=feedback&_t=${Date.now()}`, { redirect: 'follow' });
+          const d = await r.json();
+          if (d.ok && Array.isArray(d.feedbacks)) feedbacks = d.feedbacks;
+        } catch (_) {}
+      }
+      const sums = [0,0,0,0];
+      feedbacks.forEach(f => { const sc = f.scores || [5,5,5,5]; for (let i=0;i<4;i++) sums[i] += Number(sc[i]); });
+      document.getElementById('dimBarsBox').innerHTML = dims.slice(0, 4).map((d, i) => {
+        const avg = feedbacks.length ? (sums[i] / feedbacks.length) : 0;
+        return `<div class="dim-bar-row"><span class="dim-bar-lbl">${esc(d.title)}</span><div class="dim-bar-track"><div class="dim-bar-fill" style="width:${(avg/5)*100}%"></div></div><span style="width:52px; text-align:right; color:#facc15; font-weight:800;">${feedbacks.length ? avg.toFixed(2)+'★' : '--'}</span></div>`;
+      }).join('');
+      document.getElementById('feedbackWallList').innerHTML = feedbacks.length
+        ? feedbacks.map(f => `<div class="fb-card"><strong>👩‍🏫 ${esc(f.teacherName)}（${esc(f.school || '觀課教師')}）</strong> <span style="float:right; color:var(--muted); font-size:0.78rem;">${esc(f.timestamp)}</span><div style="margin-top:6px;">✨ ${esc(f.highlight || '-')}</div><div>🔍 ${esc(f.difficulty || '-')}</div><div>💡 ${esc(f.suggestion || '-')}</div></div>`).join('')
+        : '<p style="text-align:center; color:var(--muted); padding:18px;">尚無議課回饋紀錄。</p>';
+    }
+    document.getElementById('refreshWallBtn').addEventListener('click', loadFeedbackWall);
+    document.getElementById('exportFbCsvBtn').addEventListener('click', () => {
+      if (!feedbacks.length) return;
+      const rows = [['時間','教師','單位','維度1','維度2','維度3','維度4','亮點','困難','建議'].join(',')];
+      feedbacks.forEach(f => { const sc = f.scores || [5,5,5,5]; rows.push([f.timestamp,f.teacherName,f.school,...sc,f.highlight,f.difficulty,f.suggestion].map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',')); });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF'+rows.join('\r\n')], {type:'text/csv;charset=utf-8;'})); a.download = `${UNIT_CONFIG.title}_議課建議.csv`; a.click();
+    });
+
+    // Teacher Admin Panel
+    async function syncAdmin(showMsg = false) {
+      if (!gasApiUrl) { if (showMsg) showBanner('adminStatusBanner', '⚠️ 請先貼上 Apps Script /exec 網址！', false); return; }
+      const pill = document.getElementById('adminStatusPill');
+      pill.className = 'status-pill'; pill.textContent = '⏳ 直連 Google Sheet 中...';
+      const t0 = performance.now();
+      try {
+        const sep = gasApiUrl.includes('?') ? '&' : '?';
+        const r = await fetch(`${gasApiUrl}${sep}type=admin_summary&_t=${Date.now()}`, { redirect: 'follow' });
+        const d = await r.json();
+        if (!d.ok) throw new Error(d.error || '讀取失敗');
+        adminData = d;
+        const ms = Math.round(performance.now() - t0);
+        pill.className = 'status-pill ok'; pill.textContent = `🟢 已直連《${d.sheetName || 'Google 試算表'}》（${ms}ms）`;
+        if (d.sheetUrl) { const btn = document.getElementById('adminOpenSheetBtn'); btn.href = d.sheetUrl; btn.style.display = 'inline-flex'; }
+        document.getElementById('adminLastSync').textContent = `✅ 上次同步：${d.updatedAt || new Date().toLocaleTimeString()}`;
+        if (showMsg) showBanner('adminStatusBanner', `🎉 直連成功！已讀取四張工作表（實驗 ${d.counts.experiment}、排序 ${d.counts.pathway}、填圖 ${d.counts.labeling}、議課 ${d.counts.feedback}）。`, true);
+        renderAdminView();
+      } catch (err) {
+        pill.className = 'status-pill'; pill.textContent = '🔴 連線失敗';
+        showBanner('adminStatusBanner', `❌ 連線失敗：${err.message}`, false);
+      }
+    }
+
+    function renderAdminView() {
+      const eL = (adminData.experiment && adminData.experiment.records) || [];
+      const pL = (adminData.pathway && adminData.pathway.records) || [];
+      const lL = (adminData.labeling && adminData.labeling.records) || [];
+      const fL = (adminData.feedback && adminData.feedback.feedbacks) || [];
+      document.getElementById('ak-exp').textContent = `${eL.length} 筆`;
+      document.getElementById('ak-pw').textContent = `${pL.length} 筆`;
+      document.getElementById('ak-lb').textContent = `${lL.length} 筆`;
+      document.getElementById('ak-fb').textContent = `${fL.length} 筆`;
+
+      const strip = document.getElementById('adminSummaryStrip');
+      const wrap = document.getElementById('adminTableWrap');
+      if (adminActiveSheet === 'experiment') {
+        strip.innerHTML = '';
+        wrap.innerHTML = eL.length ? `<table><thead><tr><th>座號</th><th>姓名</th><th>第1次</th><th>第2次</th><th>第3次</th><th>第4次</th><th>第5次</th><th>平均</th><th>第5-第1</th></tr></thead><tbody>` +
+          eL.slice(0, 50).map(r => `<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${r.times.map(t=>`<td>${t}</td>`).join('')}<td style="color:#4ade80;font-weight:800;">${r.avg}</td><td>${r.diff51}</td></tr>`).join('') + '</tbody></table>' : '<p style="text-align:center;color:var(--muted);padding:16px;">尚無實驗數據。</p>';
+      } else if (adminActiveSheet === 'pathway') {
+        const qr = (adminData.pathway && adminData.pathway.qRates) || [0,0,0,0];
+        strip.innerHTML = `<div class="btn-row" style="margin:0;">${(UNIT_CONFIG.ordering_stages||[]).map((s,i)=>`<span class="status-pill ok">${esc(s.shortName)}：${qr[i]}%</span>`).join('')}</div>`;
+        wrap.innerHTML = pL.length ? `<table><thead><tr><th>座號</th><th>姓名</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>正確率</th><th>診斷</th></tr></thead><tbody>` +
+          pL.slice(0, 50).map(r => `<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${r.results.map(ok=>`<td>${ok?'✅':'❌'}</td>`).join('')}<td style="color:#f472b6;font-weight:800;">${r.accuracy}%</td><td>${esc(r.misconception)}</td></tr>`).join('') + '</tbody></table>' : '<p style="text-align:center;color:var(--muted);padding:16px;">尚無排序測驗紀錄。</p>';
+      } else if (adminActiveSheet === 'labeling') {
+        const wc = (adminData.labeling && adminData.labeling.wrongCounts) || [0,0,0,0,0,0,0,0];
+        const items = (UNIT_CONFIG.labeling_quiz && UNIT_CONFIG.labeling_quiz.items) || [];
+        strip.innerHTML = `<div class="grid-4">${items.map((it,i)=>`<div style="background:rgba(15,23,42,0.8);border-left:3px solid ${wc[i]>0?'#f87171':'#4ade80'};border-radius:8px;padding:6px 9px;font-size:0.8rem;display:flex;justify-content:space-between;"><strong>${esc(it.short)}</strong><strong style="color:${wc[i]>0?'#fca5a5':'#4ade80'};">錯 ${wc[i]} 人</strong></div>`).join('')}</div>`;
+        wrap.innerHTML = lL.length ? `<table><thead><tr><th>座號</th><th>姓名</th>${items.map(it=>`<th>${esc(it.num)}</th>`).join('')}<th>錯題數</th><th>得分</th></tr></thead><tbody>` +
+          lL.slice(0, 50).map(r => `<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${r.results.slice(0,8).map(ok=>`<td>${ok?'✅':'❌'}</td>`).join('')}<td style="color:#fca5a5;font-weight:800;">錯${r.wrongCount}題</td><td style="color:#2dd4bf;font-weight:800;">${r.score}</td></tr>`).join('') + '</tbody></table>' : '<p style="text-align:center;color:var(--muted);padding:16px;">尚無填圖測驗紀錄。</p>';
+      } else {
+        strip.innerHTML = '';
+        wrap.innerHTML = fL.length ? `<table><thead><tr><th>時間</th><th>教師</th><th>單位</th><th>四維度</th><th>亮點</th><th>建議</th></tr></thead><tbody>` +
+          fL.slice(0, 40).map(f => `<tr><td>${esc(f.timestamp)}</td><td>${esc(f.teacherName)}</td><td>${esc(f.school)}</td><td>${(f.scores||[]).join('★/')}★</td><td>${esc(f.highlight)}</td><td>${esc(f.suggestion)}</td></tr>`).join('') + '</tbody></table>' : '<p style="text-align:center;color:var(--muted);padding:16px;">尚無議課建議。</p>';
+      }
+    }
+
+    document.getElementById('adminConnectBtn').addEventListener('click', () => {
+      gasApiUrl = document.getElementById('adminApiInput').value.trim();
+      localStorage.setItem(STORAGE_API, gasApiUrl);
+      renderQrDispatch(); syncAdmin(true);
+    });
+    document.getElementById('adminClearApiBtn').addEventListener('click', () => {
+      gasApiUrl = ''; localStorage.removeItem(STORAGE_API);
+      document.getElementById('adminApiInput').value = '';
+      document.getElementById('adminOpenSheetBtn').style.display = 'none';
+      renderQrDispatch();
+    });
+    document.getElementById('adminSyncBtn').addEventListener('click', () => syncAdmin(true));
+    document.getElementById('adminAutoBtn').addEventListener('click', e => {
+      if (adminAutoTimer) { clearInterval(adminAutoTimer); adminAutoTimer = null; e.target.textContent = '🔄 自動同步：關'; }
+      else if (gasApiUrl) { e.target.textContent = '🔄 自動同步：每 10 秒'; syncAdmin(false); adminAutoTimer = setInterval(() => syncAdmin(false), 10000); }
+    });
+    document.getElementById('copyCodeGsBtn').addEventListener('click', async e => {
+      try { const t = await (await fetch('downloads/Code.gs')).text(); await navigator.clipboard.writeText(t); showBanner('adminStatusBanner', '✅ 已複製完整 Code.gs！請貼上試算表 Apps Script 並部署。', true); }
+      catch (err) { showBanner('adminStatusBanner', '請至「下載區」開啟 Code.gs 複製。', false); }
+    });
+    document.getElementById('adminInitBtn').addEventListener('click', async () => {
+      if (!gasApiUrl) return showBanner('adminStatusBanner', '⚠️ 請先貼上 Apps Script 網址！', false);
+      const r = await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ type:'admin_action', action:'init_sheets' }) });
+      const d = await r.json(); showBanner('adminStatusBanner', d.message || d.error, !!d.ok); syncAdmin(false);
+    });
+    document.querySelectorAll('#adminKpis .kpi-card').forEach(c => c.addEventListener('click', () => {
+      document.querySelectorAll('#adminKpis .kpi-card').forEach(x => x.classList.remove('selected'));
+      c.classList.add('selected'); adminActiveSheet = c.dataset.sh; renderAdminView();
+    }));
+    document.querySelectorAll('[data-clr]').forEach(b => b.addEventListener('click', async () => {
+      if (!gasApiUrl) return;
+      if (!confirm('確定要清空該工作表所有測試資料列嗎？（保留標題列）')) return;
+      const r = await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ type:'admin_action', action:'clear_sheet', target: b.dataset.clr, confirm:'CLEAR' }) });
+      const d = await r.json(); showBanner('adminStatusBanner', d.message || d.error, !!d.ok); syncAdmin(false);
+    }));
+
+    // Boot
+    const pApi = new URLSearchParams(window.location.search).get('api');
+    gasApiUrl = (pApi && pApi.startsWith('https://script.google.com/')) ? pApi.trim() : (localStorage.getItem(STORAGE_API) || '').trim();
+    if (pApi) localStorage.setItem(STORAGE_API, gasApiUrl);
+    document.getElementById('adminApiInput').value = gasApiUrl;
+    try { feedbacks = JSON.parse(localStorage.getItem(STORAGE_FB) || '[]'); } catch (_) {}
+    renderQrDispatch();
+    if (window.location.hash === '#feedback') switchTab('feedback');
+    else if (window.location.hash === '#wall') switchTab('wall');
+    else if (window.location.hash === '#admin') switchTab('admin');
+  </script>
+</body>
+</html>
